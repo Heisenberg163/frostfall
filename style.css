@@ -1,0 +1,268 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #091522;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.winter-world {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    isolation: isolate;
+}
+
+.forest-background {
+    position: absolute;
+    inset: -3%;
+    z-index: -3;
+
+    background-image: url("winter-forest.jpg");
+    background-size: cover;
+    background-position: center 55%;
+
+    transform: scale(1.03);
+    animation: forestDrift 24s ease-in-out infinite alternate;
+}
+
+.dark-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(3, 12, 22, 0.48),
+            rgba(4, 14, 26, 0.25) 45%,
+            rgba(3, 10, 19, 0.76)
+        ),
+        linear-gradient(
+            90deg,
+            rgba(3, 12, 22, 0.30),
+            transparent,
+            rgba(3, 12, 22, 0.20)
+        );
+}
+
+#snow-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.topbar {
+    width: 100%;
+    padding: 32px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.sound-button {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    padding: 11px 18px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+.sound-button:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.hero {
+    width: 100%;
+    padding: 30px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 2s ease both;
+}
+
+.eyebrow {
+    color: #c4d8e8;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(55px, 10vw, 112px);
+    font-weight: normal;
+    letter-spacing: 12px;
+    text-shadow: 0 5px 35px rgba(0, 0, 0, 0.5);
+}
+
+.subtitle {
+    color: #e0eaf2;
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 2.5vw, 24px);
+    font-style: italic;
+    margin-top: 10px;
+}
+
+.description {
+    color: rgba(235, 244, 250, 0.75);
+    font-size: 13px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    margin-top: 24px;
+}
+
+.enter-button {
+    margin-top: 38px;
+    padding: 17px 28px;
+    min-width: 215px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    color: white;
+    background: rgba(210, 231, 246, 0.12);
+    border: 1px solid rgba(220, 239, 255, 0.6);
+    backdrop-filter: blur(12px);
+
+    font-size: 10px;
+    letter-spacing: 3px;
+    cursor: pointer;
+
+    transition: background 0.3s, transform 0.3s;
+}
+
+.enter-button:hover {
+    background: rgba(210, 231, 246, 0.25);
+    transform: translateY(-3px);
+}
+
+.arrow {
+    font-size: 18px;
+}
+
+.bottom-bar {
+    width: 100%;
+    padding: 28px 6%;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    color: rgba(230, 242, 250, 0.75);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.welcome-message {
+    position: absolute;
+    left: 50%;
+    bottom: 85px;
+    transform: translate(-50%, 15px);
+
+    opacity: 0;
+    pointer-events: none;
+
+    padding: 13px 22px;
+    background: rgba(8, 22, 36, 0.75);
+    border: 1px solid rgba(220, 239, 255, 0.25);
+    backdrop-filter: blur(12px);
+
+    color: white;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+
+    transition: opacity 0.5s, transform 0.5s;
+    white-space: nowrap;
+}
+
+.welcome-message.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@keyframes forestDrift {
+    from {
+        transform: scale(1.03) translate(0, 0);
+    }
+
+    to {
+        transform: scale(1.09) translate(-1%, 1%);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        padding: 24px 20px;
+    }
+
+    .logo {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .sound-button {
+        padding: 9px 12px;
+        font-size: 9px;
+    }
+
+    .hero h1 {
+        letter-spacing: 6px;
+    }
+
+    .eyebrow {
+        letter-spacing: 3px;
+        font-size: 9px;
+    }
+
+    .description {
+        max-width: 300px;
+    }
+
+    .bottom-bar {
+        padding: 22px 18px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+}
